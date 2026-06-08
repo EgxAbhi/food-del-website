@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import axios from "axios";
+import { food_list as local_food_list } from "../assets/assets";
 
 export const StoreContext = createContext(null);
 
@@ -7,11 +8,15 @@ const StoreContextProvider = (props) => {
   const [cartItems, setcartItems] = useState({});
   const url = "https://food-del-backend-2vjf.onrender.com";
   const [token, setToken] = useState(() => localStorage.getItem("token") || "");
-  const [food_list, setFoodList] = useState([]);
+  const [food_list, setFoodList] = useState(local_food_list);
 
   const fetchFoodList = async () => {
-    const res = await axios.get(url + "/api/food/list");
-    setFoodList(res.data.data);
+    try {
+      const res = await axios.get(url + "/api/food/list");
+      setFoodList(res.data.data);
+    } catch (error) {
+      console.log("Using local food list fallback:", error.message);
+    }
   };
 
   useEffect(() => {
