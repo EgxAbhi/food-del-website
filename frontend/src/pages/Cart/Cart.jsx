@@ -1,14 +1,21 @@
 import React, { useContext } from "react";
 import "./Cart.css";
-import { food_list } from "./../../assets/assets";
 import { StoreContext } from "../../context/StoreContext";
 import { useNavigate } from "react-router-dom";
 
-const Cart = () => {
-  const { cartItems, food_list, removeFromCart, getTotal, url } =
+const Cart = ({ setShowLogin }) => {
+  const { cartItems, food_list, removeFromCart, getTotal, url, token } =
     useContext(StoreContext);
 
   const navigate = useNavigate();
+
+  const handleCheckout = () => {
+    if (!token) {
+      setShowLogin(true);  // open login popup
+    } else {
+      navigate("/order");
+    }
+  };
 
   // Calculate totals
   const subtotal = getTotal();
@@ -66,7 +73,7 @@ const Cart = () => {
               <p>${getTotal() === 0 ? 0 : getTotal() + 2}</p>
             </div>
           </div>
-          <button onClick={() => navigate("/order")}>
+          <button onClick={handleCheckout}>
             Proceed to checkout
           </button>
         </div>
