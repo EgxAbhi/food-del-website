@@ -7,6 +7,7 @@ import { StoreContext } from "../../context/StoreContext";
 const LoginPop = ({ setShowLogin }) => {
   const { url, setToken } = useContext(StoreContext);
   const [currState, setCurrState] = useState("Sign Up");
+  const [loading, setLoading] = useState(false);
 
   const [data, setData] = useState({
     name: "",
@@ -49,6 +50,7 @@ const LoginPop = ({ setShowLogin }) => {
       newUrl += "/api/user/register";
     }
 
+    setLoading(true);
     try {
       const res = await axios.post(newUrl, data);
 
@@ -61,7 +63,13 @@ const LoginPop = ({ setShowLogin }) => {
       }
     } catch (error) {
       console.error("Login error:", error);
-      alert(error.response?.data?.message || "Error in authentication");
+      if (!error.response) {
+        alert("Cannot reach the server. The server may be starting up (this can take ~30 seconds on free hosting). Please try again in a moment.");
+      } else {
+        alert(error.response?.data?.message || "Error in authentication");
+      }
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -116,8 +124,8 @@ const LoginPop = ({ setShowLogin }) => {
             autoComplete="new-password"
           />
         </div>
-        <button type="submit">
-          {currState === "Sign Up" ? "Create Account" : "Login"}
+        <button type="submit" disabled={loading}>
+          {loading ? "Please wait..." : (currState === "Sign Up" ? "Create Account" : "Login")}
         </button>
         <div className="login-popCondition">
           <input type="checkbox" required />

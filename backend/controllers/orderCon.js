@@ -6,7 +6,11 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 //PLACING USER ORDER FROM FRONTEND
 const placeOrder = async (req, res) => {
-  const front_url = process.env.FRONTEND_URL || "http://localhost:5173";
+  const front_url = process.env.FRONTEND_URL;
+  if (!front_url) {
+    console.error("WARNING: FRONTEND_URL env variable is not set! Stripe redirects will go to localhost. Set FRONTEND_URL in your Render environment variables to your deployed frontend URL.");
+  }
+  const redirect_base = front_url || "http://localhost:5173";
   try {
     const newOrder = new orderModel({
       userId: req.userId,
@@ -44,8 +48,8 @@ const placeOrder = async (req, res) => {
     const session = await stripe.checkout.sessions.create({
       line_items: line_items,
       mode: "payment",
-      success_url: `${front_url}/verify?success=true&orderId=${newOrder._id}&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${front_url}/verify?success=false&orderId=${newOrder._id}`,
+      success_url: `${redirect_base}/verify?success=true&orderId=${newOrder._id}&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${redirect_base}/verify?success=false&orderId=${newOrder._id}`,
     });
 
     res.json({ success: true, session_url: session.url });

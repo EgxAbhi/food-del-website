@@ -14,7 +14,8 @@ const MyOrders = () => {
         try {
             const res = await axios.post(
                 url + "/api/order/userOrders",
-                { token }
+                {},
+                { headers: { Authorization: `Bearer ${token}` } }
             );
             setData(res.data.data);
             console.log(res.data.data);
