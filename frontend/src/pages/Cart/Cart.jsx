@@ -39,7 +39,10 @@ const Cart = ({ setShowLogin }) => {
             return (
               <div key={index}>
                 <div className="cart-items-title cart-items-item">
-                  <img src={item.image && (item.image.startsWith('/') || item.image.startsWith('http') || item.image.startsWith('data:')) ? item.image : `${url}/images/${item.image}`} alt="" />
+                  <img 
+                    src={typeof item.image === 'string' && (item.image.startsWith('/') || item.image.startsWith('http') || item.image.startsWith('data:') || item.image.startsWith('blob:')) ? item.image : typeof item.image !== 'string' ? item.image : `${url}/images/${item.image}`} 
+                    alt={item.name} 
+                  />
                   <p>{item.name}</p>
                   <p>${item.price}</p>
                   <p>{cartItems[item._id]}</p>

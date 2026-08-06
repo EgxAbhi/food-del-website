@@ -13,7 +13,9 @@ const StoreContextProvider = (props) => {
   const fetchFoodList = async () => {
     try {
       const res = await axios.get(url + "/api/food/list");
-      setFoodList(res.data.data);
+      if (res.data && res.data.data && res.data.data.length > 0) {
+        setFoodList(res.data.data);
+      }
     } catch (error) {
       console.log("Using local food list fallback:", error.message);
     }
@@ -45,7 +47,9 @@ const StoreContextProvider = (props) => {
     for (const item in cartItems) {
       if (cartItems[item] > 0) {
         let itemInfo = food_list.find((product) => product._id === item);
-        totalAmt += itemInfo.price * cartItems[item];
+        if (itemInfo) {
+          totalAmt += itemInfo.price * cartItems[item];
+        }
       }
     }
     return totalAmt;

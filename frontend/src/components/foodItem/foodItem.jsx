@@ -4,12 +4,32 @@ import { assets } from "../../assets/assets";
 import { StoreContext } from "./../../context/StoreContext";
 
 const FoodItem = ({ id, name, price, description, image }) => {
-  const { cartItems, addToCart, removeFromCart , url} =
+  const { cartItems, addToCart, removeFromCart, url } =
     useContext(StoreContext);
+
+  const getImageSrc = (img) => {
+    if (!img) return "";
+    if (typeof img !== "string") return img;
+    if (
+      img.startsWith("http://") ||
+      img.startsWith("https://") ||
+      img.startsWith("/") ||
+      img.startsWith("data:") ||
+      img.startsWith("blob:")
+    ) {
+      return img;
+    }
+    return `${url}/images/${img}`;
+  };
+
   return (
     <div className="food-item">
       <div className="food-item-img-container">
-        <img className="food-item-image" src={image && (image.startsWith('/') || image.startsWith('http') || image.startsWith('data:')) ? image : `${url}/images/${image}`} alt="" />
+        <img
+          className="food-item-image"
+          src={getImageSrc(image)}
+          alt={name}
+        />
         {!cartItems[id] ? (
           <img
             className="add"
