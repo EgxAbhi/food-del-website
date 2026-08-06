@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/api": "https://food-del-backend-2vjf.onrender.com",
+      "/api": process.env.VITE_BACKEND_URL || "https://food-del-website-9qyy.onrender.com",
     },
   },
 });

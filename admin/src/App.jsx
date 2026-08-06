@@ -9,8 +9,6 @@ import { assets, url } from './assets/assets'
 import { ToastContainer , toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-const Url = "https://food-del-backend-2vjf.onrender.com";
-
 const App = () => (
   <div>
     <ToastContainer />
@@ -19,9 +17,9 @@ const App = () => (
     <div className="app-content">
       <Sidebar />
       <Routes>
-        <Route path="/add" element={<Add url={Url} />} />
-        <Route path="/list" element={<List url={Url} />} />
-        <Route path="/order" element={<Order url={Url} />} />
+        <Route path="/add" element={<Add url={url} />} />
+        <Route path="/list" element={<List url={url} />} />
+        <Route path="/order" element={<Order url={url} />} />
       </Routes>
     </div>
   </div>

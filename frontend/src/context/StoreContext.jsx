@@ -6,7 +6,7 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
   const [cartItems, setcartItems] = useState({});
-  const url = "https://food-del-backend-2vjf.onrender.com";
+  const url = import.meta.env.VITE_BACKEND_URL || "https://food-del-website-9qyy.onrender.com";
   const [token, setToken] = useState(() => localStorage.getItem("token") || "");
   const [food_list, setFoodList] = useState(local_food_list);
 

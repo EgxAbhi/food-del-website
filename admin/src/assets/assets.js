@@ -5,7 +5,7 @@ import profile_image from './profile_image.png'
 import upload_area from './upload_area.png'
 import parcel_icon from './parcel_icon.png'
 
-export const url = "https://food-del-backend-2vjf.onrender.com"
+export const url = import.meta.env.VITE_BACKEND_URL || "https://food-del-website-9qyy.onrender.com"
 
 export const assets ={
     logo,
