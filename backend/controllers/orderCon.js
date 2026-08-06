@@ -10,7 +10,7 @@ const placeOrder = async (req, res) => {
   if (!front_url) {
     console.error("WARNING: FRONTEND_URL env variable is not set! Stripe redirects will go to localhost. Set FRONTEND_URL in your Render environment variables to your deployed frontend URL.");
   }
-  const redirect_base = front_url || "http://localhost:5173";
+  const redirect_base = front_url || "";
   try {
     const newOrder = new orderModel({
       userId: req.userId,
